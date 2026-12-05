@@ -1,0 +1,214 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\usetheme{IMTA}
+
+\title[Thème IMTA -- schémas]{Schémas et graphiques}
+\subtitle{Styles TikZ et pgfplots du thème}
+\author{Prénom Nom}
+\institute{IMT Atlantique}
+\date{Décembre 2026}
+
+\begin{document}
+
+\pagetitre
+
+% -----------------------------------------------------------------------------
+\begin{frame}{Une chaîne de traitement}
+  \centering
+  \begin{tikzpicture}[node distance=0.25cm]
+    \node[imta bloc] (adc) {\textbf{ADC}\\12 bits};
+    \node[imta bloc, right=of adc] (fr) {\textbf{FFT distance}\\256 points};
+    \node[imta bloc, right=of fr] (ct) {\textbf{Transposition}\\36 bits/case};
+    \node[imta bloc, right=of ct] (fd) {\textbf{FFT Doppler}\\128 points};
+    \node[imta bloc, right=of fd] (th) {\textbf{Détection}\\seuil fixe};
+    \node[imta bloc accent, below=0.9cm of th] (arm) {\textbf{Affinage}\\ARM};
+    \node[imta bloc vert, left=of arm] (pc) {\textbf{PC}\\affichage};
+    \foreach \a/\b in {adc/fr, fr/ct, ct/fd, fd/th, th/arm, arm/pc} \draw[imta fleche] (\a) -- (\b);
+    \draw[imta accolade, decoration={mirror}]
+      ($(adc.south west)+(0,-0.15)$) -- node[below=6pt, font=\footnotesize] {dans le FPGA}
+      ($(fd.south east)+(0,-0.15)$);
+  \end{tikzpicture}
+
+  \vspace{0.8em}
+  \raggedright
+  \discret{\code{imta bloc}, \code{imta bloc accent}, \code{imta bloc vert}, \code{imta fleche},
+  \code{imta accolade}.}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+\begin{frame}{Une architecture en couches}
+  \centering
+  \begin{tikzpicture}[
+      couche/.style={imta bloc, text width=6cm, minimum height=0.9cm},
+      node distance=0.15cm]
+    \node[imta bloc vert, couche] (pc) {\textbf{PC} -- interface graphique, enregistrement};
+    \node[couche, below=of pc] (eth) {\textbf{Ethernet} -- TCP, 80 trames/s};
+    \node[imta bloc accent, couche, below=of eth] (arm) {\textbf{ARM} -- liste des cibles, affinage};
+    \node[couche, below=of arm] (fpga) {\textbf{FPGA} -- FFT, transposition, détection};
+    \node[couche, below=of fpga] (adc) {\textbf{ADC} -- 4 récepteurs, 12 bits I/Q};
+    \draw[imta accolade]
+      ($(arm.north east)+(0.2,0)$) -- node[right=8pt, font=\footnotesize, align=left]
+      {ZedBoard\\(Zynq-7000)} ($(fpga.south east)+(0.2,0)$);
+    \draw[imta fleche] ($(adc.north west)+(-0.4,0)$) -- node[left, font=\footnotesize] {données}
+      ($(pc.south west)+(-0.4,0)$);
+  \end{tikzpicture}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+\begin{frame}{Une boucle de rétroaction}
+  \centering
+  \begin{tikzpicture}[node distance=1.1cm]
+    \node (in) {consigne};
+    \node[draw=IMTAbleumarine!60, circle, inner sep=2pt, right=0.9cm of in] (sum) {$+$};
+    \node[imta bloc, right=of sum] (ctrl) {\textbf{Contrôleur}};
+    \node[imta bloc accent, right=of ctrl] (sys) {\textbf{Système}};
+    \node[right=0.9cm of sys] (out) {sortie};
+    \node[imta bloc, below=0.8cm of ctrl] (cap) {\textbf{Capteur}};
+    \draw[imta fleche] (in) -- (sum);
+    \draw[imta fleche] (sum) -- node[above, font=\footnotesize] {erreur} (ctrl);
+    \draw[imta fleche] (ctrl) -- (sys);
+    \draw[imta fleche] (sys) -- (out);
+    \draw[imta fleche] ($(sys.east)!0.5!(out.west)$) |- (cap);
+    \draw[imta fleche] (cap) -| node[pos=0.9, left, font=\footnotesize] {$-$} (sum);
+  \end{tikzpicture}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+\begin{frame}{Un organigramme}
+  \centering
+  \begin{tikzpicture}[
+      level distance=1.7cm, sibling distance=3.6cm,
+      edge from parent/.style={draw=IMTAbleumarine!60, line width=0.6pt},
+      every node/.style={imta bloc, text width=2.9cm}]
+    \node[imta bloc accent] {\textbf{Chef de projet}\\Prénom Nom}
+      child {node {\textbf{Matériel}\\Prénom Nom}}
+      child {node {\textbf{Logiciel ARM}\\Prénom Nom}}
+      child {node {\textbf{Interface PC}\\Prénom Nom}}
+      child {node {\textbf{Tests}\\Prénom Nom}};
+  \end{tikzpicture}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+\begin{frame}{Un planning}
+  \centering
+  \begin{tikzpicture}[x=0.75cm, y=0.6cm, font=\footnotesize]
+    % mois et grille (12 semaines)
+    \foreach \m [count=\i from 0] in {Septembre, Octobre, Novembre, Décembre} {
+      \node[text=IMTAbleumarine] at (4.5+\i*3, 0.9) {\m};
+      \draw[IMTAgris] (3+\i*3, 0.4) -- (3+\i*3, -6);
+    }
+    \draw[IMTAgris] (15, 0.4) -- (15, -6);
+    % tâches : nom / début / fin / couleur
+    \foreach \t/\d/\f/\c [count=\i] in {
+        Référence MATLAB/0/2/IMTAok,
+        Modèle C/1/4/IMTAok,
+        Prototype HLS/3/7/IMTAok,
+        Réécriture VHDL/6/10/IMTAencours,
+        Liaison Ethernet/8/11/IMTAencours} {
+      \node[anchor=east] at (2.8, -\i+0.5) {\t};
+      \fill[\c, rounded corners=2pt] (3+\d, -\i+0.2) rectangle (3+\f, -\i+0.8);
+    }
+    % jalon et date du jour
+    \fill[IMTAbleumarine] (14.5, -5.5) -- ++(0.2,0.2) -- ++(0.2,-0.2) -- ++(-0.2,-0.2) -- cycle;
+    \node[anchor=east] at (2.8, -5.5) {\textbf{Soutenance}};
+    \draw[IMTAalerte, dashed, thick] (12.5, 0.4) -- (12.5, -6)
+      node[below, text=IMTAalerte, font=\scriptsize] {aujourd'hui};
+  \end{tikzpicture}
+
+  \vspace{0.3em}
+  \discret{Couleurs : \statut{IMTAok}{terminé}, \statut{IMTAencours}{en cours}.}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+\begin{frame}{Une courbe}
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[imta, width=10cm, height=5.6cm,
+        xlabel={rapport signal sur bruit (dB)}, ylabel={probabilité de détection},
+        xmin=-10, xmax=20, ymin=0, ymax=1.05,
+        legend pos=south east]
+      \addplot coordinates {(-10,0.02) (-5,0.08) (0,0.35) (5,0.78) (10,0.96) (15,0.995) (20,1)};
+      \addplot coordinates {(-10,0.02) (-5,0.07) (0,0.33) (5,0.76) (10,0.95) (15,0.994) (20,1)};
+      \legend{référence MATLAB, matériel}
+    \end{axis}
+  \end{tikzpicture}
+
+  \discret{\code{\textbackslash usepackage\{pgfplots\}} puis \code{\textbackslash begin\{axis\}[imta, ...]}.}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+\begin{frame}{Un histogramme}
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[imta barres, width=10cm, height=5.6cm,
+        ylabel={occupation du FPGA (\%)},
+        symbolic x coords={LUT, Registres, Block RAM, DSP}, xtick=data,
+        ymin=0, ymax=60,
+        nodes near coords,
+        legend pos=north west]
+      \addplot coordinates {(LUT,12.6) (Registres,7.2) (Block RAM,33) (DSP,7.3)};
+      \addplot coordinates {(LUT,12.5) (Registres,3.9) (Block RAM,54.6) (DSP,26.4)};
+      \legend{IP HLS, IP VHDL}
+    \end{axis}
+  \end{tikzpicture}
+
+  \discret{\code{\textbackslash begin\{axis\}[imta barres, ...]}.}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+\begin{frame}{Avant et après}
+  \centering
+  \begin{tikzpicture}
+    \node[imta bloc, text width=4.2cm, minimum height=3cm, align=left] (av) {%
+      \textbf{Avant : HLS}\\[0.4em]
+      $\bullet$ 6,86\,ms par trame\\
+      $\bullet$ 21 cycles par échantillon\\
+      $\bullet$ 7\,\% au-dessus du temps réel};
+    \node[imta bloc vert, text width=4.2cm, minimum height=3cm, align=left, right=2.4cm of av] (ap) {%
+      \textbf{Après : VHDL}\\[0.4em]
+      $\bullet$ 0,715\,ms par trame\\
+      $\bullet$ 2 cycles par échantillon\\
+      $\bullet$ 9 fois de marge};
+    \draw[-{Stealth[length=3mm]}, IMTAbleu, line width=2pt] (av) -- node[above, font=\small\bfseries]
+      {$\times$\,9,6} (ap);
+  \end{tikzpicture}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+\begin{frame}{Annoter une figure}
+  \centering
+  \begin{tikzpicture}
+    \node[anchor=south west, inner sep=0] (img) at (0,0) {\includegraphics[width=7.5cm]{example-image}};
+    \begin{scope}[x={(img.south east)}, y={(img.north west)}]
+      \draw[IMTAbleu, thick, rounded corners=2pt] (0.08,0.55) rectangle (0.38,0.9);
+      \draw[IMTAencours, thick] (0.72,0.3) circle (0.07);
+      \draw[imta fleche, IMTAbleu] (0.38,0.72) -- (1.12,0.72)
+        node[right, font=\footnotesize, text=black, align=left] {\textbf{Zone 1}\\cible détectée};
+      \draw[imta fleche, IMTAencours] (0.79,0.3) -- (1.12,0.3)
+        node[right, font=\footnotesize, text=black, align=left] {\textbf{Zone 2}\\fausse alarme};
+    \end{scope}
+  \end{tikzpicture}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+\begin{frame}{Un cycle}
+  \centering
+  \begin{tikzpicture}[every node/.style={imta bloc, text width=2.4cm}]
+    \node[imta bloc accent] (a) at (90:1.9)  {\textbf{Concevoir}};
+    \node (b) at (0:3.6)   {\textbf{Simuler}\\bit à bit};
+    \node (c) at (-90:1.9) {\textbf{Tester}\\sur la carte};
+    \node (d) at (180:3.6) {\textbf{Corriger}};
+    \draw[imta fleche] (a) to[bend left=20] (b);
+    \draw[imta fleche] (b) to[bend left=20] (c);
+    \draw[imta fleche] (c) to[bend left=20] (d);
+    \draw[imta fleche] (d) to[bend left=20] (a);
+  \end{tikzpicture}
+\end{frame}
+
+\end{document}

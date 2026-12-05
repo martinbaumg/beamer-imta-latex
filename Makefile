@@ -1,12 +1,11 @@
 .PHONY: all clean
 
-all: exemple/demo.pdf exemple/variantes.pdf modele/presentation.pdf
+EXEMPLES := demo variantes blocs schemas
 
-exemple/demo.pdf: exemple/demo.tex theme/*
-	cd exemple && latexmk -interaction=nonstopmode -halt-on-error demo.tex
+all: $(EXEMPLES:%=exemple/%.pdf) modele/presentation.pdf
 
-exemple/variantes.pdf: exemple/variantes.tex theme/*
-	cd exemple && latexmk -interaction=nonstopmode -halt-on-error variantes.tex
+exemple/%.pdf: exemple/%.tex theme/*
+	cd exemple && latexmk -interaction=nonstopmode -halt-on-error $*.tex
 
 modele/presentation.pdf: modele/presentation.tex theme/*
 	cd modele && latexmk -interaction=nonstopmode -halt-on-error presentation.tex

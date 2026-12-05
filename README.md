@@ -4,7 +4,14 @@ Thème Beamer aux couleurs d'IMT Atlantique, pensé pour les soutenances de proj
 
 ![Aperçu du thème](docs/apercu.png)
 
-Exemples compilés : [`exemple/demo.pdf`](exemple/demo.pdf) (toutes les fonctionnalités) et [`exemple/variantes.pdf`](exemple/variantes.pdf) (options de mise en page et de police).
+Exemples compilés :
+
+| Fichier | Contenu |
+|---|---|
+| [`exemple/demo.pdf`](exemple/demo.pdf) | Tour complet : listes, colonnes, tableaux, avancement, chiffres clés, frise, étiquettes, équations, annexes |
+| [`exemple/blocs.pdf`](exemple/blocs.pdf) | Mise en valeur du texte (gras, surlignage...), blocs Beamer, définitions et théorèmes, encadrés attention, info, astuce... |
+| [`exemple/schemas.pdf`](exemple/schemas.pdf) | Chaîne de traitement, couches, boucle, organigramme, planning, courbe, histogramme, avant/après, figure annotée, cycle |
+| [`exemple/variantes.pdf`](exemple/variantes.pdf) | Page de titre à gauche, pied de page avec logo, police Fira, logo partenaire |
 
 ## Installation
 
@@ -112,6 +119,7 @@ Les options se combinent : `\begin{frame}[etiquette=EN COURS, etiquette-couleur=
 | `\accroche{texte}`                   | Phrase mise en avant, en italique bleu                     |
 | `\citer{texte}{auteur}`              | Citation avec un filet bleu à gauche                       |
 | `\code{texte}`                       | Code en ligne                                              |
+| `\surligne[couleur]{texte}`          | Fond coloré derrière quelques mots (bleu clair par défaut) |
 | `\fait`, `\encours`, `\afaire`       | État d'avancement en couleur                               |
 | `\statut{couleur}{texte}`            | État sur mesure, par exemple `\statut{IMTAalerte}{bloqué}` |
 | `\chiffre[largeur]{nombre}{légende}` | Chiffre clé avec sa légende                                |
@@ -124,6 +132,31 @@ Les options se combinent : `\begin{frame}[etiquette=EN COURS, etiquette-couleur=
 | `\logoimta[hauteur]`       | Logo IMT Atlantique                                           |
 | `\logopartenaire{fichier}` | Second logo sur la page de titre (entreprise, laboratoire...) |
 | `\piedgauche{texte}`       | Remplace le titre court en bas à gauche                       |
+
+## Encadrés
+
+![Texte et encadrés](docs/apercu-blocs.png)
+
+Six encadrés avec icône, en plus des blocs Beamer (`block`, `alertblock`, `exampleblock`, `definition`, `theorem`, `example`) :
+
+| Environnement | Couleur     | Usage                                    |
+|---------------|-------------|------------------------------------------|
+| `attention`   | orange      | une limite, un piège                     |
+| `info`        | bleu IMT    | une précision, un contexte               |
+| `astuce`      | bleu marine | une bonne pratique                       |
+| `valide`      | vert        | un résultat obtenu, un test qui passe    |
+| `erreur`      | rouge       | un échec, ce qu'il ne faut pas faire     |
+| `remarque`    | gris        | une note secondaire                      |
+
+```latex
+\begin{attention}[Piège de synthèse]
+  Le dernier étage \textbf{simulait juste}, mais l'outil le \textbf{synthétisait faux}.
+\end{attention}
+```
+
+Sans argument, le titre par défaut s'affiche (« Attention », « À savoir », « Astuce »...).
+
+Pour que les blocs `definition`, `theorem` et `example` soient titrés en français, passer la langue en option de classe : `\documentclass[french]{beamer}` puis `\usepackage{babel}`.
 
 ## Exemples
 
@@ -153,6 +186,23 @@ Le thème définit des styles TikZ : `imta bloc`, `imta bloc accent` (fond bleu 
   \draw[imta fleche] (a) -- (b);
   \draw[imta fleche] (b) -- (c);
 \end{tikzpicture}
+```
+
+### Graphiques
+
+![Schémas et graphiques](docs/apercu-schemas.png)
+
+Si le document charge `pgfplots`, les styles `imta` (courbes) et `imta barres` (histogrammes) sont disponibles :
+
+```latex
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+...
+\begin{axis}[imta barres, symbolic x coords={LUT, DSP}, xtick=data, nodes near coords]
+  \addplot coordinates {(LUT,12.6) (DSP,7.3)};
+  \addplot coordinates {(LUT,12.5) (DSP,26.4)};
+  \legend{HLS, VHDL}
+\end{axis}
 ```
 
 ### Chiffres clés
@@ -199,19 +249,19 @@ Elles s'utilisent comme n'importe quelle couleur : `\textcolor{IMTAbleu}{texte}`
 ## Compiler les exemples
 
 ```sh
-make          # compile exemple/demo.pdf, exemple/variantes.pdf et modele/presentation.pdf
+make          # compile les quatre exemples et le modèle
 make clean    # supprime les fichiers intermédiaires
 ```
 
 Chaque dossier contient un `.latexmkrc` qui indique à `latexmk` où trouver le thème : `latexmk demo.tex` fonctionne aussi directement depuis `exemple/`.
 
-Prérequis : une distribution LaTeX récente (TeX Live ou MacTeX 2021 ou plus) avec `latexmk`. Les exemples utilisent les images de test du paquet `mwe`, inclus dans TeX Live.
+Prérequis : une distribution LaTeX récente (TeX Live ou MacTeX 2021 ou plus) avec `latexmk`. Le thème utilise `tcolorbox` et `fontawesome5`, et les exemples les images de test de `mwe` : tous sont inclus dans TeX Live et sur Overleaf.
 
 ## Structure
 
 ```
 theme/      fichiers du thème et logos
-exemple/    démonstration complète et variantes
+exemple/    démonstration, blocs, schémas et variantes
 modele/     modèle minimal pour démarrer
 docs/       images d'aperçu
 ```

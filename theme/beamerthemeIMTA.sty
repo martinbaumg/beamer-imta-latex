@@ -297,4 +297,91 @@
                         IMTAbleumarine!60},
 }
 
+% --- Surlignage --------------------------------------------------------------
+% \surligne{texte} : fond bleu clair derrière quelques mots
+% \surligne[couleur]{texte} : autre couleur, par exemple IMTAvert
+\newcommand{\surligne}[2][IMTAbleu!22]{%
+  {\setlength{\fboxsep}{1.5pt}\colorbox{#1}{\strut #2}}}
+
+% --- Encadrés ----------------------------------------------------------------
+% \begin{attention}[titre] ... \end{attention}
+% Idem avec info, astuce, valide, erreur, remarque.
+\RequirePackage{tcolorbox}
+\tcbuselibrary{skins}
+\RequirePackage{fontawesome5}
+
+\ifimta@english
+  \def\imta@lbl@attention{Warning}
+  \def\imta@lbl@info{Note}
+  \def\imta@lbl@astuce{Tip}
+  \def\imta@lbl@valide{Validated}
+  \def\imta@lbl@erreur{Error}
+  \def\imta@lbl@remarque{Remark}
+\else
+  \def\imta@lbl@attention{Attention}
+  \def\imta@lbl@info{À savoir}
+  \def\imta@lbl@astuce{Astuce}
+  \def\imta@lbl@valide{Validé}
+  \def\imta@lbl@erreur{Erreur}
+  \def\imta@lbl@remarque{Remarque}
+\fi
+
+\tcbset{
+  imta encadre/.style={
+    enhanced, boxrule=0pt, leftrule=2.5pt, arc=0pt, outer arc=0pt,
+    left=8pt, right=8pt, top=5pt, bottom=5pt,
+    colframe=#1, colback=#1!8,
+    fontupper=\small, halign=flush left, detach title,
+    coltitle=#1!75!black, fonttitle=\bfseries\small,
+    before upper={\tcbtitle\par\smallskip}},
+}
+
+\newtcolorbox{attention}[1][\imta@lbl@attention]{%
+  imta encadre=IMTAencours, title={\faExclamationTriangle\ #1}}
+\newtcolorbox{info}[1][\imta@lbl@info]{%
+  imta encadre=IMTAbleu, title={\faInfoCircle\ #1}}
+\newtcolorbox{astuce}[1][\imta@lbl@astuce]{%
+  imta encadre=IMTAbleumarine, title={\faLightbulb[regular]\ #1}}
+\newtcolorbox{valide}[1][\imta@lbl@valide]{%
+  imta encadre=IMTAok, title={\faCheckCircle\ #1}}
+\newtcolorbox{erreur}[1][\imta@lbl@erreur]{%
+  imta encadre=IMTAalerte, title={\faTimesCircle\ #1}}
+\newtcolorbox{remarque}[1][\imta@lbl@remarque]{%
+  imta encadre=IMTAgrisfonce, title={\faCommentDots[regular]\ #1}}
+
+% --- Graphiques pgfplots -----------------------------------------------------
+% Si le document charge pgfplots, le style « imta » est disponible :
+% \begin{axis}[imta, ...]
+\AtBeginDocument{%
+  \@ifpackageloaded{pgfplots}{%
+    \pgfplotscreateplotcyclelist{imta}{%
+      {IMTAbleu, thick, mark=*, mark options={fill=IMTAbleu}},
+      {IMTAbleumarine, thick, mark=square*, mark options={fill=IMTAbleumarine}},
+      {IMTAencours, thick, mark=triangle*, mark options={fill=IMTAencours}},
+      {IMTAok, thick, mark=diamond*, mark options={fill=IMTAok}}}%
+    \pgfplotscreateplotcyclelist{imta barres}{%
+      {fill=IMTAbleu, draw=none},
+      {fill=IMTAbleumarine, draw=none},
+      {fill=IMTAencours, draw=none},
+      {fill=IMTAok, draw=none}}%
+    \pgfplotsset{
+      imta/.style={
+        cycle list name=imta,
+        axis lines*=left, axis line style={IMTAbleumarine!60},
+        /pgf/number format/use comma,
+        tick style={IMTAbleumarine!60}, tick label style={font=\scriptsize},
+        label style={font=\footnotesize}, title style={font=\small},
+        legend style={font=\scriptsize, draw=none, fill=none},
+        legend cell align=left,
+        grid style={IMTAgris}, ymajorgrids,
+      },
+      imta barres/.style={
+        imta, ybar, cycle list name=imta barres, bar width=12pt,
+        enlarge x limits=0.2,
+        every node near coord/.append style={font=\tiny, text=IMTAnoir},
+      },
+    }%
+  }{}%
+}
+
 \mode<all>

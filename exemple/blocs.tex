@@ -1,0 +1,208 @@
+\documentclass[aspectratio=169,11pt,french]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{babel}
+\usepackage{booktabs}
+
+\usetheme{IMTA}
+
+\title[Thème IMTA -- texte et blocs]{Texte, blocs et encadrés}
+\subtitle{Mettre en valeur une information}
+\author{Prénom Nom}
+\institute{IMT Atlantique}
+\date{Décembre 2026}
+
+\begin{document}
+
+\pagetitre
+
+% -----------------------------------------------------------------------------
+\begin{frame}{Mettre des mots en valeur}
+  \centering
+  \begin{tabular}{ll}
+    \toprule
+    \textbf{Rendu} & \textbf{Commande} \\
+    \midrule
+    \textbf{mot en gras}                     & \code{\textbackslash textbf\{...\}} \\
+    \alert{mot mis en avant}                 & \code{\textbackslash alert\{...\}} \\
+    \emph{mot en italique}                   & \code{\textbackslash emph\{...\}} \\
+    \textcolor{IMTAbleumarine}{\textbf{gras bleu marine}} & \code{\textbackslash textcolor\{IMTAbleumarine\}\{\textbackslash textbf\{...\}\}} \\
+    \surligne{mot surligné}                  & \code{\textbackslash surligne\{...\}} \\
+    \surligne[IMTAvert!60]{surligné en vert} & \code{\textbackslash surligne[IMTAvert!60]\{...\}} \\
+    \code{code en ligne}                     & \code{\textbackslash code\{...\}} \\
+    \discret{texte secondaire}               & \code{\textbackslash discret\{...\}} \\
+    \fait, \encours, \afaire                 & \code{\textbackslash fait}, \code{\textbackslash encours}, \code{\textbackslash afaire} \\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+\begin{frame}{Le gras dans une vraie slide}
+  \begin{itemize}
+    \item Chaque étage traite \textbf{un échantillon par cycle} : la FFT est en pipeline,
+          la transposition en double tampon.
+    \item Simulés un par un, tous les étages sont \textbf{identiques bit à bit au modèle}.
+    \item Sur la carte : \textbf{715\,µs par trame}, contre 6,86\,ms avant,
+          soit \alert{9,6 fois plus vite} à la même horloge.
+    \item Un vrai piège : le dernier étage simulait juste, mais \surligne{l'outil le synthétisait faux}.
+  \end{itemize}
+
+  \vspace{1em}
+  \discret{Règle : un ou deux mots en gras par ligne, pas plus. Si tout est en gras, plus rien ne ressort.}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+\begin{frame}{Les blocs Beamer}
+  \begin{columns}[T]
+    \begin{column}{0.31\textwidth}
+      \begin{block}{Bloc}
+        Pour un rappel ou un contexte.
+      \end{block}
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \begin{alertblock}{À retenir}
+        Pour le message principal de la slide.
+      \end{alertblock}
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \begin{exampleblock}{Exemple}
+        Pour un cas concret.
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+
+  \vspace{1.2em}
+  \discret{\code{block}, \code{alertblock} et \code{exampleblock} : les environnements standard de Beamer.}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+\begin{frame}{Définitions et théorèmes}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{definition}[Radar FMCW]
+        Un radar qui émet des rampes de fréquence et mesure la distance par la fréquence
+        du signal de battement.
+      \end{definition}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{theorem}[Résolution en distance]
+        Pour une bande balayée $B$ :
+        \[ \Delta R = \frac{c}{2B} \]
+      \end{theorem}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.8em}
+  \begin{example}
+    Avec $B = 1$\,GHz, on obtient $\Delta R = 15$\,cm.
+  \end{example}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+\begin{frame}{Les encadrés (1/2)}
+  \begin{columns}[T]
+    \begin{column}{0.31\textwidth}
+      \begin{attention}
+        Ce qui peut mal tourner, une limite, un piège.
+      \end{attention}
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \begin{info}
+        Une information utile, un contexte, une précision.
+      \end{info}
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \begin{astuce}
+        Une bonne pratique, un raccourci, une idée.
+      \end{astuce}
+    \end{column}
+  \end{columns}
+
+  \vspace{1.2em}
+  \discret{\code{\textbackslash begin\{attention\}}, \code{\textbackslash begin\{info\}},
+  \code{\textbackslash begin\{astuce\}}.}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+\begin{frame}{Les encadrés (2/2)}
+  \begin{columns}[T]
+    \begin{column}{0.31\textwidth}
+      \begin{valide}
+        Un résultat obtenu, un test qui passe.
+      \end{valide}
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \begin{erreur}
+        Un échec, un bug, ce qu'il ne faut pas faire.
+      \end{erreur}
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \begin{remarque}
+        Une note en marge, un détail secondaire.
+      \end{remarque}
+    \end{column}
+  \end{columns}
+
+  \vspace{1.2em}
+  \discret{\code{\textbackslash begin\{valide\}}, \code{\textbackslash begin\{erreur\}},
+  \code{\textbackslash begin\{remarque\}}.}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+\begin{frame}{Un titre sur mesure}
+  \begin{attention}[Piège de synthèse]
+    Le dernier étage des FFT \textbf{simulait juste}, mais l'outil le \textbf{synthétisait faux}.
+    \begin{itemize}
+      \item Symptôme : résultats faux sur la carte uniquement.
+      \item Diagnostic : simulation de la netlist après synthèse.
+    \end{itemize}
+  \end{attention}
+
+  \begin{info}[Bon à savoir]
+    Le titre se change avec un argument optionnel : \code{\textbackslash begin\{attention\}[Piège de synthèse]}.
+  \end{info}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+\begin{frame}{Problème et solution côte à côte}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{erreur}[Le problème]
+        La transposition ne tient plus dans les block RAM avec 4 récepteurs :
+        \textbf{4,7\,Mbit} nécessaires, 4,9\,Mbit disponibles au total.
+      \end{erreur}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{valide}[La solution]
+        Passer par la \textbf{DDR}, rangée en tuiles de $8 \times 8$ :
+        \textbf{1\,425\,Mo/s}, la transposition complète passe en 1,6\,ms.
+      \end{valide}
+    \end{column}
+  \end{columns}
+
+  \vspace{1em}
+  \begin{astuce}[Pourquoi des tuiles ?]
+    Lire une colonne entière en DDR est très lent. Une tuile se lit d'un bloc, ligne ou colonne.
+  \end{astuce}
+\end{frame}
+
+% -----------------------------------------------------------------------------
+\begin{frame}{Texte et encadré}
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+      \begin{itemize}
+        \item Le texte principal reste à gauche.
+        \item L'encadré, à droite, porte le point à ne pas rater.
+        \item Il attire l'œil sans prendre toute la place.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.4\textwidth}
+      \begin{attention}[À vérifier]
+        La marge de temps n'est que de \textbf{+0,35\,ns} après routage.
+      \end{attention}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\end{document}
