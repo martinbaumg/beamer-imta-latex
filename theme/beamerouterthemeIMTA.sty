@@ -1,0 +1,45 @@
+% beamerouterthemeIMTA.sty
+% Titre de frame, pied de page et étiquette en haut à droite.
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerouterthemeIMTA}[2026/12/05 v1.0 Outer theme IMT Atlantique]
+
+\mode<presentation>
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+
+% --- Titre de frame ----------------------------------------------------------
+\defbeamertemplate*{frametitle}{IMTA}{%
+  \vskip0.15cm
+  {\usebeamerfont{frametitle}\usebeamercolor[fg]{frametitle}\insertframetitle\par}
+  \ifx\insertframesubtitle\@empty\else
+    \vskip0.15em
+    {\usebeamerfont{framesubtitle}\usebeamercolor[fg]{framesubtitle}\insertframesubtitle\par}
+  \fi
+}
+
+% --- Pied de page : numéro en bas à droite -----------------------------------
+\ifimta@numeros
+  \defbeamertemplate*{footline}{IMTA}{%
+    \hfill
+    {\usebeamerfont{footline}\usebeamercolor[fg]{footline}%
+      \insertframenumber\,/\,\inserttotalframenumber}%
+    \hspace*{0.4cm}\vskip0.3cm}
+\else
+  \setbeamertemplate{footline}{}
+\fi
+
+% --- Étiquette (option de frame « etiquette=... ») ---------------------------
+\defbeamertemplate*{background}{IMTA}{%
+  \ifx\imta@etiquette\@empty\else
+    \begin{tikzpicture}
+      \useasboundingbox (0,0) rectangle (\the\paperwidth,\the\paperheight);
+      \node[anchor=north east, fill=\imta@etiquettecouleur, text=white,
+            font=\scriptsize\bfseries, inner xsep=6pt, inner ysep=3pt,
+            rounded corners=2pt]
+        at (\the\paperwidth-0.4cm,\the\paperheight-0.35cm) {\imta@etiquette};
+    \end{tikzpicture}%
+  \fi}
+
+\mode<all>

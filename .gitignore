@@ -1,0 +1,18 @@
+# Fichiers intermédiaires LaTeX
+*.aux
+*.log
+*.nav
+*.out
+*.snm
+*.toc
+*.vrb
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
+
+# Le modèle se recompile, seule la démonstration est versionnée
+modele/*.pdf
+
+.DS_Store

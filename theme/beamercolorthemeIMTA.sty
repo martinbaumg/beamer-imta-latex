@@ -1,0 +1,51 @@
+% beamercolorthemeIMTA.sty
+% Couleurs de la charte IMT Atlantique.
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamercolorthemeIMTA}[2026/12/05 v1.0 Couleurs IMT Atlantique]
+
+\mode<presentation>
+
+% --- Palette -----------------------------------------------------------------
+\definecolor{IMTAbleu}{RGB}{0,184,222}
+\definecolor{IMTAbleumarine}{RGB}{12,35,64}
+\definecolor{IMTAvert}{RGB}{164,210,51}
+\definecolor{IMTAgris}{RGB}{230,230,230}
+\definecolor{IMTAgrisfonce}{RGB}{150,150,150}
+\definecolor{IMTAnoir}{RGB}{60,60,60}
+
+% --- Éléments Beamer ---------------------------------------------------------
+% Couleurs qui changent sur les frames [sombre]. Ce bloc est réappliqué
+% avant chaque frame (voir beamerthemeIMTA.sty).
+\newcommand{\imta@couleursclaires}{%
+  \setbeamercolor{background canvas}{bg=white}%
+  \setbeamercolor{normal text}{fg=black}%
+  \setbeamercolor{title}{fg=IMTAbleumarine}%
+  \setbeamercolor{subtitle}{fg=IMTAbleumarine}%
+  \setbeamercolor{frametitle}{fg=IMTAbleumarine}%
+  \setbeamercolor{framesubtitle}{fg=IMTAgrisfonce}%
+  \setbeamercolor{footline}{fg=IMTAgrisfonce}%
+  \setbeamercolor{source}{fg=gray}%
+  \setbeamercolor{discret}{fg=IMTAgrisfonce}%
+  \setbeamercolor{frise}{fg=IMTAbleumarine}%
+  \setbeamercolor{frise ligne}{fg=IMTAbleumarine!40}%
+  \setbeamercolor{section in toc}{fg=IMTAbleumarine}%
+  \setbeamercolor{block body}{bg=IMTAgris!60,fg=black}%
+  \setbeamercolor{block body alerted}{bg=IMTAbleu!10,fg=black}%
+  \setbeamercolor{block body example}{bg=IMTAvert!15,fg=black}%
+}
+\imta@couleursclaires
+
+% --- Couleurs fixes ----------------------------------------------------------
+\setbeamercolor{structure}{fg=IMTAbleu}
+\setbeamercolor{alerted text}{fg=IMTAbleu}
+\setbeamercolor{subsection in toc}{fg=IMTAnoir}
+\setbeamercolor{section number projected}{bg=IMTAbleu,fg=white}
+\setbeamercolor{section number}{fg=IMTAbleu}
+\setbeamercolor{block title}{bg=IMTAbleumarine,fg=white}
+\setbeamercolor{block title alerted}{bg=IMTAbleu,fg=white}
+\setbeamercolor{block title example}{bg=IMTAvert,fg=IMTAbleumarine}
+\setbeamercolor{accroche}{fg=IMTAbleu}
+\setbeamercolor{chiffre}{fg=IMTAbleu}
+
+\mode<all>

@@ -1,0 +1,199 @@
+% beamerthemeIMTA.sty
+% Thème Beamer aux couleurs d'IMT Atlantique.
+%
+% Usage : \usetheme[options]{IMTA}
+%
+% Options :
+%   sansnumeros   masque le numéro de page en bas à droite
+%   pagessection  insère une page de section (fond bleu marine) à chaque \section
+%   english       libellés en anglais (Outline, Thank you...)
+%   notes         affiche les notes d'orateur sur un second écran (à droite)
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerthemeIMTA}[2026/12/05 v1.0 Theme Beamer IMT Atlantique]
+
+\RequirePackage{tikz}
+\usetikzlibrary{positioning}
+
+\mode<presentation>
+
+% --- Options -----------------------------------------------------------------
+\newif\ifimta@numeros   \imta@numerostrue
+\newif\ifimta@sections  \imta@sectionsfalse
+\newif\ifimta@english   \imta@englishfalse
+\newif\ifimta@notes     \imta@notesfalse
+\newif\ifimta@sombre    \imta@sombrefalse
+
+\DeclareOptionBeamer{sansnumeros}{\imta@numerosfalse}
+\DeclareOptionBeamer{pagessection}{\imta@sectionstrue}
+\DeclareOptionBeamer{english}{\imta@englishtrue}
+\DeclareOptionBeamer{notes}{\imta@notestrue}
+\ProcessOptionsBeamer
+
+\usecolortheme{IMTA}
+\usefonttheme{IMTA}
+\useinnertheme{IMTA}
+\useoutertheme{IMTA}
+
+% --- Libellés ----------------------------------------------------------------
+\ifimta@english
+  \def\imta@sommairetitre{Outline}
+  \def\imta@merci{Thank you}
+  \def\imta@questions{Questions?}
+\else
+  \def\imta@sommairetitre{Sommaire}
+  \def\imta@merci{Merci}
+  \def\imta@questions{Des questions ?}
+\fi
+
+\ifimta@notes
+  \RequirePackage{pgfpages}
+  \setbeameroption{show notes on second screen=right}
+\fi
+
+% --- Options de frame --------------------------------------------------------
+% \begin{frame}[sombre]               fond bleu marine, texte blanc
+% \begin{frame}[etiquette=TEXTE]      étiquette en haut à droite
+% \begin{frame}[etiquette=TEXTE, etiquette-couleur=IMTAgrisfonce]
+\def\imta@etiquette{}
+\def\imta@etiquettecouleur{IMTAbleu}
+
+% \setbeamercolor appelle \setkeys en interne : on sauvegarde le préfixe
+% keyval pour que les options de frame suivantes restent reconnues.
+\define@key{beamerframe}{sombre}[true]{%
+  \let\imta@kvprefix\KV@prefix
+  \imta@appliquersombre
+  \let\KV@prefix\imta@kvprefix
+}
+\newcommand{\imta@appliquersombre}{%
+  \imta@sombretrue
+  \setbeamercolor{background canvas}{bg=IMTAbleumarine}%
+  \setbeamercolor{normal text}{fg=white}%
+  \setbeamercolor{title}{fg=white}%
+  \setbeamercolor{subtitle}{fg=white}%
+  \setbeamercolor{frametitle}{fg=white}%
+  \setbeamercolor{framesubtitle}{fg=white!70}%
+  \setbeamercolor{footline}{fg=white!60}%
+  \setbeamercolor{source}{fg=white!60}%
+  \setbeamercolor{discret}{fg=white!70}%
+  \setbeamercolor{frise}{fg=white}%
+  \setbeamercolor{frise ligne}{fg=white!40}%
+  \setbeamercolor{section in toc}{fg=white}%
+  \setbeamercolor{block body}{bg=white!12!IMTAbleumarine,fg=white}%
+  \setbeamercolor{block body alerted}{bg=white!12!IMTAbleumarine,fg=white}%
+  \setbeamercolor{block body example}{bg=white!12!IMTAbleumarine,fg=white}%
+  \usebeamercolor[fg]{normal text}%
+}
+
+% Beamer traite les options de frame hors du groupe de la frame : sans
+% réinitialisation, une frame [sombre] ou [etiquette=...] déteindrait sur
+% les suivantes.
+\newcommand{\imta@reinitialiser}{%
+  \imta@sombrefalse
+  \def\imta@etiquette{}%
+  \def\imta@etiquettecouleur{IMTAbleu}%
+  \imta@couleursclaires
+  \usebeamercolor[fg]{normal text}%
+}
+\AddToHook{env/frame/before}{\imta@reinitialiser}
+
+\define@key{beamerframe}{etiquette}{\def\imta@etiquette{#1}}
+\define@key{beamerframe}{etiquette-couleur}{\def\imta@etiquettecouleur{#1}}
+
+% --- Pages de section --------------------------------------------------------
+\ifimta@sections
+  \AtBeginSection[]{%
+    \begin{frame}[sombre,plain,noframenumbering]
+      \vfill
+      \sectionpage
+      \vfill
+    \end{frame}}
+\fi
+
+% --- Commandes ---------------------------------------------------------------
+
+% \logoimta[hauteur] : logo IMT Atlantique, version blanche sur les frames sombres
+\newcommand{\logoimta}[1][1cm]{%
+  \ifimta@sombre
+    \includegraphics[height=#1]{imta-logo-blanc}%
+  \else
+    \includegraphics[height=#1]{imta-logo}%
+  \fi}
+
+% \logopartenaire{fichier} : second logo affiché à côté de celui d'IMT Atlantique
+\def\imta@partenaire{}
+\newcommand{\logopartenaire}[1]{\def\imta@partenaire{#1}}
+
+% \pagetitre : frame de titre, sans numéro de page
+\newcommand{\pagetitre}{%
+  \begin{frame}[plain,noframenumbering]
+    \titlepage
+  \end{frame}}
+
+% \sommaire : frame avec la table des matières
+\newcommand{\sommaire}{%
+  \begin{frame}{\imta@sommairetitre}
+    \tableofcontents
+  \end{frame}}
+
+% \pagefin[sous-titre]{titre} : frame de fin sur fond bleu marine
+\newcommand{\pagefin}[2][\imta@questions]{%
+  \begin{frame}[sombre,plain,noframenumbering]
+    \vfill
+    \centering
+    {\usebeamerfont{accroche titre}#2\par}
+    \vspace{0.8em}
+    {\usebeamerfont{accroche}\usebeamercolor[fg]{accroche}#1\par}
+    \vfill
+    \logoimta[1.4cm]
+    \vspace{0.5em}
+  \end{frame}}
+\newcommand{\merci}{\pagefin{\imta@merci}}
+
+% \source{2} : appel de source discret, [2]
+\newcommand{\source}[1]{%
+  {\usebeamerfont{source}\usebeamercolor[fg]{source}[#1]}}
+
+% \discret{texte} : texte secondaire, en gris
+\newcommand{\discret}[1]{{\usebeamercolor[fg]{discret}#1}}
+
+% \accroche{texte} : phrase mise en avant (italique, bleu IMT)
+\newcommand{\accroche}[1]{%
+  {\usebeamerfont{accroche}\usebeamercolor[fg]{accroche}#1}}
+
+% \chiffre[largeur]{nombre}{légende} : chiffre clé
+% À aligner par trois avec \hfill entre chaque.
+\newcommand{\chiffre}[3][0.3\textwidth]{%
+  \begin{minipage}[t]{#1}\centering
+    {\usebeamerfont{chiffre}\usebeamercolor[fg]{chiffre}#2\par}
+    \vspace{0.6em}
+    {\usebeamerfont{chiffre legende}#3\par}
+  \end{minipage}}
+
+% \frise{date/texte, date/texte, ...}{date finale}{libellé final}
+% Frise chronologique : les événements alternent au-dessus et en dessous,
+% le dernier point (plus gros) marque l'aboutissement.
+\newcommand{\frise}[3]{%
+  \begin{tikzpicture}
+    \usebeamercolor{frise}%
+    \usebeamercolor{frise ligne}%
+    \foreach \imta@d/\imta@t [count=\imta@i] in {#1} {\xdef\imta@n{\imta@i}}%
+    \pgfmathsetmacro\imta@pas{0.92\linewidth/(\imta@n+1)}%
+    \pgfmathsetmacro\imta@larg{1.7*\imta@pas}%
+    \pgfmathsetmacro\imta@fin{(\imta@n+0.5)*\imta@pas}%
+    \draw[very thick, frise ligne.fg] (0,0) -- ({\imta@fin pt + 0.4cm},0);
+    \foreach \imta@d/\imta@t [count=\imta@i] in {#1} {%
+      \pgfmathsetmacro\imta@x{(\imta@i-0.5)*\imta@pas}%
+      \ifodd\imta@i\relax\def\imta@pos{above}\else\def\imta@pos{below}\fi
+      \fill[IMTAbleu] (\imta@x pt,0) circle (3.5pt);
+      \node[\imta@pos=0.25cm, font=\small\bfseries, text=frise.fg, align=center]
+        (imta@date) at (\imta@x pt,0) {\imta@d};
+      \node[\imta@pos=0.1cm of imta@date, font=\small, align=center,
+            text width=\imta@larg pt] {\imta@t};
+    }
+    \fill[frise.fg] (\imta@fin pt,0) circle (5pt);
+    \node[above=0.3cm, font=\small\bfseries, text=frise.fg] at (\imta@fin pt,0) {#2};
+    \node[below=0.3cm, font=\small\bfseries, text=IMTAbleu] at (\imta@fin pt,0) {#3};
+  \end{tikzpicture}}
+
+\mode<all>

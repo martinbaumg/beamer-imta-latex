@@ -1,0 +1,69 @@
+% beamerinnerthemeIMTA.sty
+% Page de titre, pages de section, listes, blocs et table des matières.
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerinnerthemeIMTA}[2026/12/05 v1.0 Inner theme IMT Atlantique]
+
+\mode<presentation>
+
+% --- Page de titre -----------------------------------------------------------
+\defbeamertemplate*{title page}{IMTA}[1][]{%
+  \vfill
+  \begin{centering}
+    {\usebeamerfont{title}\usebeamercolor[fg]{title}\inserttitle\par}
+    \ifx\insertsubtitle\@empty\else
+      \vskip0.5em
+      {\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\insertsubtitle\par}
+    \fi
+    \vskip0.8em
+    {\usebeamercolor[fg]{structure}\rule{3cm}{1.5pt}\par}
+    \ifx\insertauthor\@empty\else
+      \vskip1.2em
+      {\usebeamerfont{author}\usebeamercolor[fg]{author}\insertauthor\par}
+    \fi
+    \ifx\insertinstitute\@empty\else
+      \vskip0.4em
+      {\usebeamerfont{institute}\usebeamercolor[fg]{institute}\insertinstitute\par}
+    \fi
+    \ifx\insertdate\@empty\else
+      \vskip0.8em
+      {\usebeamerfont{date}\usebeamercolor[fg]{date}\insertdate\par}
+    \fi
+    \vskip1.5em
+    \logoimta[1.1cm]%
+    \ifx\imta@partenaire\@empty\else
+      \hspace{1cm}\includegraphics[height=1.1cm]{\imta@partenaire}%
+    \fi
+    \par
+  \end{centering}
+  \vfill
+}
+
+% --- Page de section ---------------------------------------------------------
+\defbeamertemplate*{section page}{IMTA}{%
+  \begin{minipage}{\textwidth}
+    {\usebeamerfont{section number}\usebeamercolor[fg]{section number}%
+      \ifnum\insertsectionnumber<10 0\fi\insertsectionnumber\par}
+    \vskip0.4em
+    {\usebeamerfont{section title}\insertsectionhead\par}
+    \vskip0.8em
+    {\usebeamercolor[fg]{section number}\rule{2.5cm}{1.5pt}\par}
+  \end{minipage}
+}
+
+% --- Listes ------------------------------------------------------------------
+\setbeamertemplate{itemize items}{\usebeamercolor[fg]{structure}\textbullet}
+\setbeamertemplate{itemize subitem}{\usebeamercolor[fg]{structure}\textendash}
+\setbeamertemplate{itemize subsubitem}{\usebeamercolor[fg]{structure}\textperiodcentered}
+\setbeamertemplate{enumerate items}[default]
+\setbeamerfont{enumerate item}{series=\bfseries}
+
+% --- Blocs -------------------------------------------------------------------
+\setbeamertemplate{blocks}[rounded][shadow=false]
+
+% --- Table des matières ------------------------------------------------------
+\setbeamertemplate{section in toc}[sections numbered]
+\setbeamertemplate{subsection in toc}{%
+  \leavevmode\leftskip=1.8em{\usebeamercolor[fg]{subsection in toc}\inserttocsubsection}\par}
+
+\mode<all>

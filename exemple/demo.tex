@@ -1,0 +1,134 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{booktabs}
+
+\usetheme[pagessection]{IMTA}
+
+\title{Thème Beamer IMT Atlantique}
+\subtitle{Démonstration des fonctionnalités}
+\author{Prénom Nom, Prénom Nom}
+\institute{IMT Atlantique}
+\date{\today}
+
+\begin{document}
+
+\pagetitre
+
+\sommaire
+
+% =============================================================================
+\section{Les bases}
+
+\begin{frame}{Une frame classique}
+  \begin{itemize}
+    \item Les puces reprennent le \alert{bleu IMT Atlantique}.
+    \item Le texte reste sobre, sur fond blanc.
+    \begin{itemize}
+      \item Les sous-niveaux utilisent un tiret.
+    \end{itemize}
+    \item Une source se cite discrètement à la fin d'une ligne. \source{1}
+  \end{itemize}
+
+  \vspace{1em}
+  \begin{enumerate}
+    \item Les listes numérotées sont en gras.
+    \item \discret{\textbackslash discret\{\} affiche un texte secondaire en gris.}
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{Les blocs}{Avec un sous-titre de frame}
+  \begin{columns}[T]
+    \begin{column}{0.31\textwidth}
+      \begin{block}{Bloc}
+        Bleu marine, pour les définitions.
+      \end{block}
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \begin{alertblock}{Alerte}
+        Bleu IMT, pour ce qui compte.
+      \end{alertblock}
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \begin{exampleblock}{Exemple}
+        Vert IMT, pour les exemples.
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+
+  \vspace{1.5em}
+  \centering
+  \begin{tabular}{lcc}
+    \toprule
+    & \textbf{2024} & \textbf{2030} \\
+    \midrule
+    Valeur A & 415 & 945 \\
+    Valeur B & 12 & 27 \\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+% =============================================================================
+\section{Raconter une histoire}
+
+\begin{frame}[sombre]
+  \vfill
+  {\Huge\bfseries 7 décembre 2026.}
+
+  \vspace{1.2em}
+  {\LARGE Une frame \texttt{[sombre]} pour les moments forts.}
+
+  \vspace{2.5em}
+  \accroche{\textbackslash accroche\{\} met une phrase en avant\ldots}
+  \vfill
+\end{frame}
+
+\begin{frame}[etiquette=RETOUR EN ARRIÈRE, etiquette-couleur=IMTAgrisfonce]
+  {Des chiffres clés}
+  \vfill
+  \centering
+  \chiffre{100\,000}{foyers : un exemple\\de légende \source{2}}\hfill
+  \chiffre{$\times$\,2,3}{une évolution\\entre deux dates}\hfill
+  \chiffre{23\,\%}{une part\\d'un total}
+  \vfill
+\end{frame}
+
+\begin{frame}[sombre, etiquette=SCÉNARIO]{Une étiquette en haut à droite}
+  \vfill
+  \begin{itemize}\setlength{\itemsep}{1em}
+    \item L'option \texttt{etiquette=...} ajoute un badge en haut à droite.
+    \item \texttt{etiquette-couleur=...} change sa couleur.
+    \item Pratique pour distinguer la fiction des faits, le passé du présent\ldots
+  \end{itemize}
+  \vfill
+  \centering\accroche{Et ça fonctionne aussi sur fond sombre.}
+  \vfill
+\end{frame}
+
+\begin{frame}{Une frise chronologique}
+  \vfill
+  \centering
+  \frise{%
+    Avril 2025/{\textbf{Événement 1}\\court descriptif},
+    Sept. 2026/{\textbf{Événement 2}\\court descriptif},
+    Nov. 2026/{\textbf{Événement 3}\\court descriptif},
+    Nov. 2026/{\textbf{Événement 4}\\court descriptif}%
+  }{7 déc. 2026}{Aboutissement}
+  \vfill
+\end{frame}
+
+\begin{frame}[sombre]{La frise sur fond sombre}
+  \vfill
+  \centering
+  \frise{%
+    2027/{Le monde\\s'adapte},
+    2028/{Premières\\fissures}%
+  }{2030}{Le bilan}
+  \vfill
+\end{frame}
+
+\merci
+
+\end{document}
