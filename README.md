@@ -266,6 +266,8 @@ modele/     modèle minimal pour démarrer
 docs/       images d'aperçu
 ```
 
-## Logos
+## Licence
 
-Les logos IMT Atlantique inclus dans `theme/` appartiennent à IMT Atlantique et restent soumis à sa charte graphique.
+Le thème est distribué sous licence [MIT](LICENSE) : vous pouvez l'utiliser, le modifier et le redistribuer librement, y compris dans vos propres thèmes, à condition de conserver la mention de copyright.
+
+Les logos IMT Atlantique inclus dans `theme/` ne sont pas couverts par cette licence : ils appartiennent à IMT Atlantique et restent soumis à sa charte graphique.
