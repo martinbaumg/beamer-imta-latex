@@ -4,46 +4,77 @@
 % Usage : \usetheme[options]{IMTA}
 %
 % Options :
-%   sansnumeros   masque le numéro de page en bas à droite
-%   pagessection  insère une page de section (fond bleu marine) à chaque \section
-%   english       libellés en anglais (Outline, Thank you...)
-%   notes         affiche les notes d'orateur sur un second écran (à droite)
+%   pagetitre=centre|gauche          mise en page de la page de titre (centre)
+%   pied=complet|numero|logo|aucun   pied de page (complet)
+%   police=cm|fira|sourcesans|lato|roboto|opensans   police (cm)
+%   pagessection                     page de section à chaque \section
+%   english                          libellés en anglais
+%   notes                            notes d'orateur sur un second écran
 
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{beamerthemeIMTA}[2026/12/05 v1.0 Theme Beamer IMT Atlantique]
+\ProvidesPackage{beamerthemeIMTA}[2026/12/05 v1.1 Theme Beamer IMT Atlantique]
 
 \RequirePackage{tikz}
-\usetikzlibrary{positioning}
+\usetikzlibrary{positioning,arrows.meta,calc,decorations.pathreplacing}
+\RequirePackage{appendixnumberbeamer}
 
 \mode<presentation>
 
 % --- Options -----------------------------------------------------------------
-\newif\ifimta@numeros   \imta@numerostrue
+\def\imta@pagetitre{centre}
+\def\imta@pied{complet}
+\def\imta@police{cm}
 \newif\ifimta@sections  \imta@sectionsfalse
 \newif\ifimta@english   \imta@englishfalse
 \newif\ifimta@notes     \imta@notesfalse
 \newif\ifimta@sombre    \imta@sombrefalse
 
-\DeclareOptionBeamer{sansnumeros}{\imta@numerosfalse}
+\DeclareOptionBeamer{pagetitre}{\def\imta@pagetitre{#1}}
+\DeclareOptionBeamer{pied}{\def\imta@pied{#1}}
+\DeclareOptionBeamer{police}{\def\imta@police{#1}}
 \DeclareOptionBeamer{pagessection}{\imta@sectionstrue}
 \DeclareOptionBeamer{english}{\imta@englishtrue}
 \DeclareOptionBeamer{notes}{\imta@notestrue}
 \ProcessOptionsBeamer
+
+% --- Police ------------------------------------------------------------------
+\@namedef{imta@police@cm}{}
+\@namedef{imta@police@fira}{\RequirePackage[sfdefault,lining]{FiraSans}}
+\@namedef{imta@police@sourcesans}{\RequirePackage[default]{sourcesanspro}}
+\@namedef{imta@police@lato}{\RequirePackage[default]{lato}}
+\@namedef{imta@police@roboto}{\RequirePackage[sfdefault]{roboto}}
+\@namedef{imta@police@opensans}{\RequirePackage[default]{opensans}}
+\@ifundefined{imta@police@\imta@police}
+  {\PackageWarning{beamerthemeIMTA}{Police inconnue : \imta@police}}
+  {\@nameuse{imta@police@\imta@police}}
 
 \usecolortheme{IMTA}
 \usefonttheme{IMTA}
 \useinnertheme{IMTA}
 \useoutertheme{IMTA}
 
+\setbeamertemplate{title page}[\imta@pagetitre]
+\setbeamertemplate{footline}[\imta@pied]
+
 % --- Libellés ----------------------------------------------------------------
 \ifimta@english
   \def\imta@sommairetitre{Outline}
   \def\imta@merci{Thank you}
   \def\imta@questions{Questions?}
+  \def\imta@partie{Part}
+  \def\imta@annexe{Appendix}
+  \def\imta@fait{done}
+  \def\imta@encours{in progress}
+  \def\imta@afaire{to do}
 \else
   \def\imta@sommairetitre{Sommaire}
   \def\imta@merci{Merci}
   \def\imta@questions{Des questions ?}
+  \def\imta@partie{Partie}
+  \def\imta@annexe{Annexes}
+  \def\imta@fait{fait}
+  \def\imta@encours{en cours}
+  \def\imta@afaire{à faire}
 \fi
 
 \ifimta@notes
@@ -52,9 +83,9 @@
 \fi
 
 % --- Options de frame --------------------------------------------------------
-% \begin{frame}[sombre]               fond bleu marine, texte blanc
-% \begin{frame}[etiquette=TEXTE]      étiquette en haut à droite
-% \begin{frame}[etiquette=TEXTE, etiquette-couleur=IMTAgrisfonce]
+% [etiquette=TEXTE]                    étiquette en haut à droite
+% [etiquette-couleur=couleur]          couleur de l'étiquette (IMTAbleu)
+% [sombre]                             fond bleu marine, texte blanc
 \def\imta@etiquette{}
 \def\imta@etiquettecouleur{IMTAbleu}
 
@@ -79,6 +110,7 @@
   \setbeamercolor{frise}{fg=white}%
   \setbeamercolor{frise ligne}{fg=white!40}%
   \setbeamercolor{section in toc}{fg=white}%
+  \setbeamercolor{section title}{fg=white}%
   \setbeamercolor{block body}{bg=white!12!IMTAbleumarine,fg=white}%
   \setbeamercolor{block body alerted}{bg=white!12!IMTAbleumarine,fg=white}%
   \setbeamercolor{block body example}{bg=white!12!IMTAbleumarine,fg=white}%
@@ -86,8 +118,7 @@
 }
 
 % Beamer traite les options de frame hors du groupe de la frame : sans
-% réinitialisation, une frame [sombre] ou [etiquette=...] déteindrait sur
-% les suivantes.
+% réinitialisation, une option déteindrait sur les frames suivantes.
 \newcommand{\imta@reinitialiser}{%
   \imta@sombrefalse
   \def\imta@etiquette{}%
@@ -103,16 +134,16 @@
 % --- Pages de section --------------------------------------------------------
 \ifimta@sections
   \AtBeginSection[]{%
-    \begin{frame}[sombre,plain,noframenumbering]
+    \begin{frame}[plain,noframenumbering]
       \vfill
       \sectionpage
       \vfill
     \end{frame}}
 \fi
 
-% --- Commandes ---------------------------------------------------------------
+% --- Logos et pied de page ---------------------------------------------------
 
-% \logoimta[hauteur] : logo IMT Atlantique, version blanche sur les frames sombres
+% \logoimta[hauteur] : logo IMT Atlantique (version blanche sur fond sombre)
 \newcommand{\logoimta}[1][1cm]{%
   \ifimta@sombre
     \includegraphics[height=#1]{imta-logo-blanc}%
@@ -120,35 +151,76 @@
     \includegraphics[height=#1]{imta-logo}%
   \fi}
 
-% \logopartenaire{fichier} : second logo affiché à côté de celui d'IMT Atlantique
+% \logopartenaire{fichier} : second logo sur la page de titre
 \def\imta@partenaire{}
 \newcommand{\logopartenaire}[1]{\def\imta@partenaire{#1}}
+\newcommand{\imta@logos}{%
+  \logoimta[1cm]%
+  \ifx\imta@partenaire\@empty\else
+    \hspace{0.8cm}\includegraphics[height=1cm]{\imta@partenaire}%
+  \fi}
 
-% \pagetitre : frame de titre, sans numéro de page
+% \piedgauche{texte} : texte en bas à gauche (par défaut, le titre court)
+\def\imta@piedgauche{\insertshorttitle}
+\newcommand{\piedgauche}[1]{\def\imta@piedgauche{#1}}
+
+% --- Frames toutes faites ----------------------------------------------------
+
+% \pagetitre : page de titre, non numérotée
 \newcommand{\pagetitre}{%
   \begin{frame}[plain,noframenumbering]
     \titlepage
   \end{frame}}
 
-% \sommaire : frame avec la table des matières
+% \sommaire : table des matières
 \newcommand{\sommaire}{%
   \begin{frame}{\imta@sommairetitre}
     \tableofcontents
   \end{frame}}
 
-% \pagefin[sous-titre]{titre} : frame de fin sur fond bleu marine
+% \pagefin[sous-titre]{titre} : frame de fin
 \newcommand{\pagefin}[2][\imta@questions]{%
-  \begin{frame}[sombre,plain,noframenumbering]
+  \begin{frame}[plain,noframenumbering]
     \vfill
     \centering
-    {\usebeamerfont{accroche titre}#2\par}
-    \vspace{0.8em}
-    {\usebeamerfont{accroche}\usebeamercolor[fg]{accroche}#1\par}
-    \vfill
-    \logoimta[1.4cm]
+    {\usebeamerfont{fin titre}\usebeamercolor[fg]{title}#2\par}
     \vspace{0.5em}
+    {\usebeamerfont{accroche}\usebeamercolor[fg]{accroche}#1\par}
+    \vspace{2em}
+    \logoimta[1cm]\par
+    \vfill
   \end{frame}}
 \newcommand{\merci}{\pagefin{\imta@merci}}
+
+% \annexes : passe en annexe (frames non comptées dans le total)
+\newcommand{\annexes}{%
+  \appendix
+  \begin{frame}[plain,noframenumbering]
+    \vfill
+    \begin{minipage}{0.85\textwidth}
+      {\usebeamerfont{section title}\usebeamercolor[fg]{section title}\imta@annexe\par}
+      \vskip0.8em
+      {\usebeamercolor[fg]{structure}\rule{1.6cm}{1pt}\par}
+    \end{minipage}
+    \vfill
+  \end{frame}}
+
+% \pleinecran[légende]{fichier} : image sur toute la frame
+\newcommand{\pleinecran}[2][]{%
+  \begin{frame}[plain]
+    \begin{tikzpicture}[remember picture,overlay]
+      \fill[black] (current page.south west) rectangle (current page.north east);
+      \node at (current page.center)
+        {\includegraphics[width=\paperwidth,height=\paperheight,keepaspectratio]{#2}};
+      \if\relax\detokenize{#1}\relax\else
+        \node[anchor=south west, fill=black, fill opacity=0.65, text opacity=1,
+              text=white, font=\scriptsize, inner sep=5pt, text width=0.5\paperwidth]
+          at ([xshift=0.4cm,yshift=0.4cm]current page.south west) {#1};
+      \fi
+    \end{tikzpicture}
+  \end{frame}}
+
+% --- Commandes de texte ------------------------------------------------------
 
 % \source{2} : appel de source discret, [2]
 \newcommand{\source}[1]{%
@@ -157,22 +229,37 @@
 % \discret{texte} : texte secondaire, en gris
 \newcommand{\discret}[1]{{\usebeamercolor[fg]{discret}#1}}
 
-% \accroche{texte} : phrase mise en avant (italique, bleu IMT)
+% \accroche{texte} : phrase mise en avant
 \newcommand{\accroche}[1]{%
   {\usebeamerfont{accroche}\usebeamercolor[fg]{accroche}#1}}
 
-% \chiffre[largeur]{nombre}{légende} : chiffre clé
-% À aligner par trois avec \hfill entre chaque.
+% \code{texte} : code en ligne
+\newcommand{\code}[1]{\texttt{#1}}
+
+% \statut{couleur}{texte}, \fait, \encours, \afaire : avancement
+\newcommand{\statut}[2]{\textcolor{#1}{\textbf{#2}}}
+\newcommand{\fait}{\statut{IMTAok}{\imta@fait}}
+\newcommand{\encours}{\statut{IMTAencours}{\imta@encours}}
+\newcommand{\afaire}{\statut{IMTAgrisfonce}{\imta@afaire}}
+
+% \citer{texte}{auteur} : citation avec un filet bleu à gauche
+\newcommand{\citer}[2]{%
+  \par\noindent
+  \hbox{{\usebeamercolor[fg]{structure}\vrule width 2pt}\hspace{0.9em}%
+    \parbox{0.8\linewidth}{%
+      {\usebeamerfont{citation}\usebeamercolor[fg]{citation}#1\par}
+      \vspace{0.5em}
+      {\small\usebeamercolor[fg]{discret}#2\par}}}\par}
+
+% \chiffre[largeur]{nombre}{légende} : chiffre clé, à aligner avec \hfill
 \newcommand{\chiffre}[3][0.3\textwidth]{%
   \begin{minipage}[t]{#1}\centering
     {\usebeamerfont{chiffre}\usebeamercolor[fg]{chiffre}#2\par}
-    \vspace{0.6em}
+    \vspace{0.5em}
     {\usebeamerfont{chiffre legende}#3\par}
   \end{minipage}}
 
 % \frise{date/texte, date/texte, ...}{date finale}{libellé final}
-% Frise chronologique : les événements alternent au-dessus et en dessous,
-% le dernier point (plus gros) marque l'aboutissement.
 \newcommand{\frise}[3]{%
   \begin{tikzpicture}
     \usebeamercolor{frise}%
@@ -181,19 +268,33 @@
     \pgfmathsetmacro\imta@pas{0.92\linewidth/(\imta@n+1)}%
     \pgfmathsetmacro\imta@larg{1.7*\imta@pas}%
     \pgfmathsetmacro\imta@fin{(\imta@n+0.5)*\imta@pas}%
-    \draw[very thick, frise ligne.fg] (0,0) -- ({\imta@fin pt + 0.4cm},0);
+    \draw[thick, frise ligne.fg] (0,0) -- ({\imta@fin pt + 0.4cm},0);
     \foreach \imta@d/\imta@t [count=\imta@i] in {#1} {%
       \pgfmathsetmacro\imta@x{(\imta@i-0.5)*\imta@pas}%
       \ifodd\imta@i\relax\def\imta@pos{above}\else\def\imta@pos{below}\fi
-      \fill[IMTAbleu] (\imta@x pt,0) circle (3.5pt);
-      \node[\imta@pos=0.25cm, font=\small\bfseries, text=frise.fg, align=center]
+      \fill[IMTAbleu] (\imta@x pt,0) circle (3pt);
+      \node[\imta@pos=0.25cm, font=\small, text=frise.fg, align=center]
         (imta@date) at (\imta@x pt,0) {\imta@d};
-      \node[\imta@pos=0.1cm of imta@date, font=\small, align=center,
+      \node[\imta@pos=0.1cm of imta@date, font=\footnotesize, align=center,
             text width=\imta@larg pt] {\imta@t};
     }
-    \fill[frise.fg] (\imta@fin pt,0) circle (5pt);
-    \node[above=0.3cm, font=\small\bfseries, text=frise.fg] at (\imta@fin pt,0) {#2};
-    \node[below=0.3cm, font=\small\bfseries, text=IMTAbleu] at (\imta@fin pt,0) {#3};
+    \fill[frise.fg] (\imta@fin pt,0) circle (4.5pt);
+    \node[above=0.3cm, font=\small, text=frise.fg] at (\imta@fin pt,0) {#2};
+    \node[below=0.3cm, font=\small, text=IMTAbleu] at (\imta@fin pt,0) {#3};
   \end{tikzpicture}}
+
+% --- Styles TikZ pour les schémas --------------------------------------------
+\tikzset{
+  imta bloc/.style={draw=IMTAbleumarine!60, rounded corners=3pt, align=center,
+                    text width=2.2cm, minimum height=1.2cm, inner sep=3pt,
+                    font=\footnotesize},
+  imta bloc accent/.style={imta bloc, fill=IMTAbleu!12},
+  imta bloc vert/.style={imta bloc, fill=IMTAvert!35},
+  imta fleche/.style={-{Stealth[length=2mm]}, IMTAbleumarine!60, line width=0.6pt},
+  imta double fleche/.style={{Stealth[length=2mm]}-{Stealth[length=2mm]},
+                             IMTAbleumarine!60, line width=0.6pt},
+  imta accolade/.style={decorate, decoration={brace, amplitude=5pt},
+                        IMTAbleumarine!60},
+}
 
 \mode<all>

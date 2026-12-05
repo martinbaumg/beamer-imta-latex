@@ -1,0 +1,62 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{booktabs}
+
+% Variantes : page de titre à gauche, petit logo en pied de page, police Fira
+\usetheme[pagetitre=gauche, pied=logo, police=fira]{IMTA}
+
+\title{Variantes du thème}
+\subtitle{pagetitre=gauche, pied=logo, police=fira}
+\author{Prénom Nom, Prénom Nom}
+\institute{IMT Atlantique}
+\date{Décembre 2026}
+\logopartenaire{example-image-b}
+
+\begin{document}
+
+\pagetitre
+
+\begin{frame}{Options du thème}
+  \centering\small
+  \begin{tabular}{lll}
+    \toprule
+    \textbf{Option} & \textbf{Valeurs} & \textbf{Par défaut} \\
+    \midrule
+    \code{pagetitre}    & \code{centre}, \code{gauche}                    & \code{centre} \\
+    \code{pied}         & \code{complet}, \code{numero}, \code{logo}, \code{aucun} & \code{complet} \\
+    \code{police}       & \code{cm}, \code{fira}, \code{sourcesans}, \code{lato}, \code{roboto}, \code{opensans} & \code{cm} \\
+    \code{pagessection} & --                                              & désactivée \\
+    \code{english}      & --                                              & désactivée \\
+    \code{notes}        & --                                              & désactivée \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{1em}
+  \raggedright
+  \discret{Exemple : \code{\textbackslash usetheme[pagetitre=gauche, pied=logo, police=fira]\{IMTA\}}}
+\end{frame}
+
+\begin{frame}{Le pied de page « logo »}
+  \begin{itemize}
+    \item Un petit logo IMT Atlantique en bas à gauche, le numéro en bas à droite.
+    \item \code{pied=complet} affiche à la place le titre court :
+          \code{\textbackslash title[titre court]\{titre long\}}.
+    \item \code{\textbackslash piedgauche\{texte\}} remplace ce titre court par un texte libre.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[etiquette=V2, etiquette-couleur=IMTAbleumarine]{Avec la police Fira}
+  \vfill
+  \centering
+  \chiffre{715\,µs}{par trame}\hfill
+  \chiffre{$\times$\,9,6}{plus rapide}\hfill
+  \chiffre{28\,dB}{de marge}
+  \vfill
+\end{frame}
+
+\merci
+
+\end{document}

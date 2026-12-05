@@ -2,7 +2,7 @@
 % Titre de frame, pied de page et étiquette en haut à droite.
 
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{beamerouterthemeIMTA}[2026/12/05 v1.0 Outer theme IMT Atlantique]
+\ProvidesPackage{beamerouterthemeIMTA}[2026/12/05 v1.1 Outer theme IMT Atlantique]
 
 \mode<presentation>
 
@@ -11,24 +11,37 @@
 
 % --- Titre de frame ----------------------------------------------------------
 \defbeamertemplate*{frametitle}{IMTA}{%
-  \vskip0.15cm
+  \vskip0.2cm
   {\usebeamerfont{frametitle}\usebeamercolor[fg]{frametitle}\insertframetitle\par}
   \ifx\insertframesubtitle\@empty\else
-    \vskip0.15em
+    \vskip0.1em
     {\usebeamerfont{framesubtitle}\usebeamercolor[fg]{framesubtitle}\insertframesubtitle\par}
   \fi
 }
 
-% --- Pied de page : numéro en bas à droite -----------------------------------
-\ifimta@numeros
-  \defbeamertemplate*{footline}{IMTA}{%
-    \hfill
-    {\usebeamerfont{footline}\usebeamercolor[fg]{footline}%
-      \insertframenumber\,/\,\inserttotalframenumber}%
-    \hspace*{0.4cm}\vskip0.3cm}
-\else
-  \setbeamertemplate{footline}{}
-\fi
+% --- Pieds de page -----------------------------------------------------------
+% complet : titre court à gauche, numéro à droite (par défaut)
+\defbeamertemplate{footline}{complet}{%
+  \usebeamerfont{footline}\usebeamercolor[fg]{footline}%
+  \hspace*{1em}\imta@piedgauche\hfill
+  \insertframenumber/\inserttotalframenumber\hspace*{1em}%
+  \vskip0.6em}
+
+% numero : numéro seul, à droite
+\defbeamertemplate{footline}{numero}{%
+  \usebeamerfont{footline}\usebeamercolor[fg]{footline}%
+  \hfill\insertframenumber/\inserttotalframenumber\hspace*{1em}%
+  \vskip0.6em}
+
+% logo : petit logo à gauche, numéro à droite
+\defbeamertemplate{footline}{logo}{%
+  \usebeamerfont{footline}\usebeamercolor[fg]{footline}%
+  \hspace*{1em}\raisebox{-0.1em}{\logoimta[0.45cm]}\hfill
+  \insertframenumber/\inserttotalframenumber\hspace*{1em}%
+  \vskip0.5em}
+
+% aucun
+\defbeamertemplate{footline}{aucun}{}
 
 % --- Étiquette (option de frame « etiquette=... ») ---------------------------
 \defbeamertemplate*{background}{IMTA}{%

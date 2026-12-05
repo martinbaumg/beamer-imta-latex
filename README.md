@@ -1,10 +1,10 @@
 # beamer-imta-latex
 
-Thème Beamer aux couleurs d'IMT Atlantique : sobre, aéré, avec des frames sombres pour les moments forts, des chiffres clés, des étiquettes et une frise chronologique.
+Thème Beamer aux couleurs d'IMT Atlantique, pensé pour les soutenances de projet : fond blanc, titres sobres, pied de page discret, et des outils pour les schémas, les tableaux d'avancement, les chiffres clés et les frises.
 
 ![Aperçu du thème](docs/apercu.png)
 
-Démonstration complète : [`exemple/demo.pdf`](exemple/demo.pdf)
+Exemples compilés : [`exemple/demo.pdf`](exemple/demo.pdf) (toutes les fonctionnalités) et [`exemple/variantes.pdf`](exemple/variantes.pdf) (options de mise en page et de police).
 
 ## Installation
 
@@ -24,7 +24,7 @@ mon-projet/
 └── imta-logo-blanc.png
 ```
 
-Pour l'utiliser dans tous vos projets, vous pouvez aussi copier le dossier `theme/` dans votre arbre TeX personnel (`kpsewhich -var-value TEXMFHOME` donne son emplacement), par exemple `~/Library/texmf/tex/latex/imta/` sur macOS ou `~/texmf/tex/latex/imta/` sur Linux.
+Pour l'utiliser dans tous vos projets, copier le dossier `theme/` dans votre arbre TeX personnel (`kpsewhich -var-value TEXMFHOME` donne son emplacement), par exemple `~/Library/texmf/tex/latex/imta/` sur macOS ou `~/texmf/tex/latex/imta/` sur Linux.
 
 ### Sur Overleaf
 
@@ -40,16 +40,17 @@ Importer les 7 fichiers du dossier `theme/` à la racine du projet.
 
 \usetheme{IMTA}
 
-\title{Titre de la présentation}
-\subtitle{Sous-titre}
-\author{Prénom Nom}
-\date{\today}
+\title[PROCOM -- Radar automobile sur FPGA]{Traitement du signal radar sur FPGA}
+\subtitle{Soutenance du projet}
+\author{Prénom Nom, Prénom Nom}
+\institute{IMT Atlantique -- Encadrants : Prénom Nom}
+\date{Décembre 2026}
 
 \begin{document}
 
 \pagetitre
 
-\begin{frame}{Première frame}
+\begin{frame}{Le sujet}
   Contenu
 \end{frame}
 
@@ -58,54 +59,111 @@ Importer les 7 fichiers du dossier `theme/` à la racine du projet.
 \end{document}
 ```
 
-Le fichier [`modele/presentation.tex`](modele/presentation.tex) est un point de départ minimal.
+Le titre court (entre crochets dans `\title`) s'affiche en bas à gauche de chaque frame. Le fichier [`modele/presentation.tex`](modele/presentation.tex) est un point de départ minimal.
 
 ## Options du thème
 
-`\usetheme[option1, option2]{IMTA}`
+`\usetheme[option1, option2=valeur]{IMTA}`
 
-| Option         | Effet                                                                        |
-|----------------|------------------------------------------------------------------------------|
-| `pagessection` | Ajoute une page de section (fond bleu marine, numéro en grand) à chaque `\section` |
-| `sansnumeros`  | Retire le numéro de page en bas à droite                                     |
-| `english`      | Libellés en anglais (Outline, Thank you, Questions?)                         |
-| `notes`        | Affiche les notes d'orateur (`\note{...}`) sur un second écran, à droite     |
+| Option         | Valeurs                                                         | Par défaut |
+|----------------|-----------------------------------------------------------------|------------|
+| `pagetitre`    | `centre`, `gauche`                                              | `centre`   |
+| `pied`         | `complet` (titre court + numéro), `numero`, `logo`, `aucun`     | `complet`  |
+| `police`       | `cm`, `fira`, `sourcesans`, `lato`, `roboto`, `opensans`        | `cm`       |
+| `pagessection` | page de section (fond blanc) à chaque `\section`                | désactivée |
+| `english`      | libellés en anglais (Outline, Thank you, done, in progress...) | désactivée |
+| `notes`        | notes d'orateur (`\note{...}`) sur un second écran, à droite    | désactivée |
+
+### Polices
+
+![Comparaison des polices](docs/polices.png)
+
+De gauche à droite et de haut en bas : `cm` (Computer Modern, par défaut), `fira`, `sourcesans`, `lato`, `roboto`, `opensans`. Toutes sont incluses dans TeX Live et disponibles sur Overleaf.
 
 ## Options de frame
 
-| Option                         | Effet                                                       |
-|--------------------------------|-------------------------------------------------------------|
-| `[sombre]`                     | Fond bleu marine, texte blanc                               |
-| `[etiquette=TEXTE]`            | Étiquette en haut à droite (bleu IMT par défaut)            |
-| `[etiquette-couleur=couleur]`  | Couleur de l'étiquette, par exemple `IMTAgrisfonce`         |
+| Option                         | Effet                                                    |
+|--------------------------------|----------------------------------------------------------|
+| `[etiquette=TEXTE]`            | Étiquette en haut à droite (bleu IMT par défaut)         |
+| `[etiquette-couleur=couleur]`  | Couleur de l'étiquette, par exemple `IMTAencours`        |
+| `[sombre]`                     | Fond bleu marine et texte blanc, pour une frame isolée   |
 
-Les options se combinent : `\begin{frame}[sombre, etiquette=SCÉNARIO]{Titre}`.
+Les options se combinent : `\begin{frame}[etiquette=EN COURS, etiquette-couleur=IMTAencours]{Titre}`.
 
 ## Commandes
 
-| Commande                                   | Effet                                                        |
-|--------------------------------------------|--------------------------------------------------------------|
-| `\pagetitre`                               | Frame de titre, non numérotée                                |
-| `\sommaire`                                | Frame avec la table des matières                             |
-| `\merci`                                   | Frame de fin : « Merci / Des questions ? »                   |
-| `\pagefin[sous-titre]{titre}`              | Frame de fin personnalisée                                   |
-| `\accroche{texte}`                         | Phrase mise en avant, en italique bleu                       |
-| `\chiffre[largeur]{nombre}{légende}`       | Chiffre clé en grand avec sa légende                         |
-| `\frise{date/texte, ...}{date finale}{libellé}` | Frise chronologique, le dernier point marque l'aboutissement |
-| `\source{n}`                               | Appel de source discret : [n]                                |
-| `\discret{texte}`                          | Texte secondaire, en gris                                    |
-| `\logoimta[hauteur]`                       | Logo IMT Atlantique (version blanche sur les frames sombres) |
-| `\logopartenaire{fichier}`                 | Second logo sur la page de titre                             |
+### Frames toutes faites
+
+| Commande                        | Effet                                                                |
+|---------------------------------|----------------------------------------------------------------------|
+| `\pagetitre`                    | Page de titre, non numérotée                                         |
+| `\sommaire`                     | Table des matières                                                   |
+| `\merci`                        | Frame de fin : « Merci / Des questions ? »                           |
+| `\pagefin[sous-titre]{titre}`   | Frame de fin personnalisée                                           |
+| `\annexes`                      | Passe en annexe : les frames suivantes ne comptent pas dans le total |
+| `\pleinecran[légende]{fichier}` | Image sur toute la frame, avec une légende optionnelle               |
+
+### Texte
+
+| Commande                             | Effet                                                      |
+|--------------------------------------|------------------------------------------------------------|
+| `\source{n}`                         | Appel de source discret : [n]                              |
+| `\discret{texte}`                    | Texte secondaire, en gris                                  |
+| `\accroche{texte}`                   | Phrase mise en avant, en italique bleu                     |
+| `\citer{texte}{auteur}`              | Citation avec un filet bleu à gauche                       |
+| `\code{texte}`                       | Code en ligne                                              |
+| `\fait`, `\encours`, `\afaire`       | État d'avancement en couleur                               |
+| `\statut{couleur}{texte}`            | État sur mesure, par exemple `\statut{IMTAalerte}{bloqué}` |
+| `\chiffre[largeur]{nombre}{légende}` | Chiffre clé avec sa légende                                |
+| `\frise{date/texte, ...}{date finale}{libellé}` | Frise chronologique                             |
+
+### Logos et pied de page
+
+| Commande                   | Effet                                                         |
+|----------------------------|---------------------------------------------------------------|
+| `\logoimta[hauteur]`       | Logo IMT Atlantique                                           |
+| `\logopartenaire{fichier}` | Second logo sur la page de titre (entreprise, laboratoire...) |
+| `\piedgauche{texte}`       | Remplace le titre court en bas à gauche                       |
+
+## Exemples
+
+### Tableau d'avancement
+
+```latex
+\begin{tabular}{lll}
+  \toprule
+  \textbf{Tâche} & \textbf{État} & \textbf{Vérifié} \\
+  \midrule
+  Modèle de référence & \fait    & bit à bit \\
+  Liaison réseau      & \encours & en simulation \\
+  Interface           & \afaire  & -- \\
+  \bottomrule
+\end{tabular}
+```
+
+### Schéma
+
+Le thème définit des styles TikZ : `imta bloc`, `imta bloc accent` (fond bleu clair), `imta bloc vert`, `imta fleche`, `imta double fleche` et `imta accolade`.
+
+```latex
+\begin{tikzpicture}[node distance=0.25cm]
+  \node[imta bloc] (a) {\textbf{Entrée}\\12 bits};
+  \node[imta bloc, right=of a] (b) {\textbf{FFT}\\256 points};
+  \node[imta bloc accent, right=of b] (c) {\textbf{Sortie}\\ARM};
+  \draw[imta fleche] (a) -- (b);
+  \draw[imta fleche] (b) -- (c);
+\end{tikzpicture}
+```
 
 ### Chiffres clés
 
 ```latex
-\begin{frame}{Des chiffres clés}
+\begin{frame}{Résultats}
   \vfill
   \centering
-  \chiffre{100\,000}{foyers}\hfill
-  \chiffre{$\times$\,2,3}{entre 2024 et 2030}\hfill
-  \chiffre{23\,\%}{de l'électricité}
+  \chiffre{715\,µs}{par trame}\hfill
+  \chiffre{$\times$\,9,6}{plus rapide}\hfill
+  \chiffre{28\,dB}{de marge}
   \vfill
 \end{frame}
 ```
@@ -114,45 +172,48 @@ Les options se combinent : `\begin{frame}[sombre, etiquette=SCÉNARIO]{Titre}`.
 
 ```latex
 \frise{%
-  Avril 2025/{\textbf{Amsterdam}\\interdit les nouveaux sites},
-  Sept. 2026/{\textbf{Écosse}\\vote une pause},
-  Nov. 2026/{\textbf{Europe}\\manifestations}%
-}{7 déc. 2026}{Le moratoire}
+  Sept. 2026/{Lancement\\du projet},
+  Oct. 2026/{Premier\\prototype},
+  Nov. 2026/{Version\\complète}%
+}{Janv. 2027}{Soutenance}
 ```
 
 Les événements alternent au-dessus et en dessous de la ligne. Mettre le texte entre accolades s'il contient des virgules ou des retours à la ligne.
 
 ## Couleurs
 
-| Nom              | RGB           |
-|------------------|---------------|
-| `IMTAbleu`       | 0, 184, 222   |
-| `IMTAbleumarine` | 12, 35, 64    |
-| `IMTAvert`       | 164, 210, 51  |
-| `IMTAgris`       | 230, 230, 230 |
-| `IMTAgrisfonce`  | 150, 150, 150 |
-| `IMTAnoir`       | 60, 60, 60    |
+| Nom              | RGB           | Usage                         |
+|------------------|---------------|-------------------------------|
+| `IMTAbleu`       | 0, 184, 222   | puces, accents, liens         |
+| `IMTAbleumarine` | 12, 35, 64    | titres                        |
+| `IMTAvert`       | 153, 204, 153 | blocs d'exemple (charte 2025) |
+| `IMTAgris`       | 230, 230, 230 | fonds de blocs                |
+| `IMTAgrisfonce`  | 150, 150, 150 | texte secondaire              |
+| `IMTAnoir`       | 60, 60, 60    |                               |
+| `IMTAok`         | 0, 140, 70    | `\fait`                       |
+| `IMTAencours`    | 200, 120, 0   | `\encours`                    |
+| `IMTAalerte`     | 200, 40, 40   | états bloquants               |
 
 Elles s'utilisent comme n'importe quelle couleur : `\textcolor{IMTAbleu}{texte}`.
 
-## Compiler la démonstration
+## Compiler les exemples
 
 ```sh
-make          # compile exemple/demo.pdf et modele/presentation.pdf
+make          # compile exemple/demo.pdf, exemple/variantes.pdf et modele/presentation.pdf
 make clean    # supprime les fichiers intermédiaires
 ```
 
 Chaque dossier contient un `.latexmkrc` qui indique à `latexmk` où trouver le thème : `latexmk demo.tex` fonctionne aussi directement depuis `exemple/`.
 
-Prérequis : une distribution LaTeX récente (TeX Live ou MacTeX 2021 ou plus) avec `latexmk`.
+Prérequis : une distribution LaTeX récente (TeX Live ou MacTeX 2021 ou plus) avec `latexmk`. Les exemples utilisent les images de test du paquet `mwe`, inclus dans TeX Live.
 
 ## Structure
 
 ```
 theme/      fichiers du thème et logos
-exemple/    démonstration de toutes les fonctionnalités
+exemple/    démonstration complète et variantes
 modele/     modèle minimal pour démarrer
-docs/       image d'aperçu
+docs/       images d'aperçu
 ```
 
 ## Logos

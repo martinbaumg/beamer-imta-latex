@@ -1,29 +1,30 @@
 % beamerfontthemeIMTA.sty
-% Tailles et graisses du thème IMT Atlantique.
+% Tailles du thème IMT Atlantique. Les titres restent en graisse normale.
 
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{beamerfontthemeIMTA}[2026/12/05 v1.0 Polices IMT Atlantique]
+\ProvidesPackage{beamerfontthemeIMTA}[2026/12/05 v1.1 Polices IMT Atlantique]
 
 \mode<presentation>
 
-\setbeamerfont{title}{size=\Huge,series=\bfseries}
-\setbeamerfont{subtitle}{size=\large}
+\setbeamerfont{title}{size=\Large,series=\mdseries}
+\setbeamerfont{subtitle}{size=\normalsize,series=\mdseries}
 \setbeamerfont{author}{size=\normalsize}
-\setbeamerfont{institute}{size=\small}
-\setbeamerfont{date}{size=\normalsize}
+\setbeamerfont{institute}{size=\scriptsize}
+\setbeamerfont{date}{size=\small}
 
-\setbeamerfont{frametitle}{size=\Large}
-\setbeamerfont{framesubtitle}{size=\normalsize}
+\setbeamerfont{frametitle}{size=\large,series=\mdseries}
+\setbeamerfont{framesubtitle}{size=\small}
 \setbeamerfont{footline}{size=\scriptsize}
 
-\setbeamerfont{section number}{size={\fontsize{48}{52}},series=\bfseries}
-\setbeamerfont{section title}{size=\LARGE,series=\bfseries}
+\setbeamerfont{section label}{size=\small}
+\setbeamerfont{section title}{size=\Large,series=\mdseries}
 
-\setbeamerfont{block title}{series=\bfseries}
+\setbeamerfont{block title}{size=\normalsize,series=\bfseries}
 \setbeamerfont{source}{size=\scriptsize}
-\setbeamerfont{accroche}{size=\Large,shape=\itshape}
-\setbeamerfont{accroche titre}{size=\Huge,series=\bfseries}
-\setbeamerfont{chiffre}{size={\fontsize{30}{34}},series=\bfseries}
-\setbeamerfont{chiffre legende}{size=\normalsize}
+\setbeamerfont{accroche}{size=\large,shape=\itshape}
+\setbeamerfont{fin titre}{size=\Large}
+\setbeamerfont{chiffre}{size=\huge,series=\mdseries}
+\setbeamerfont{chiffre legende}{size=\small}
+\setbeamerfont{citation}{size=\large,shape=\itshape}
 
 \mode<all>

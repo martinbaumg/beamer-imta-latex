@@ -7,11 +7,11 @@
 
 \usetheme[pagessection]{IMTA}
 
-\title{Thème Beamer IMT Atlantique}
+\title[Thème Beamer IMT Atlantique -- démonstration]{Thème Beamer IMT Atlantique}
 \subtitle{Démonstration des fonctionnalités}
-\author{Prénom Nom, Prénom Nom}
-\institute{IMT Atlantique}
-\date{\today}
+\author{Prénom Nom, Prénom Nom, Prénom Nom}
+\institute{IMT Atlantique -- Encadrants : Prénom Nom, Prénom Nom}
+\date{Décembre 2026}
 
 \begin{document}
 
@@ -20,115 +20,229 @@
 \sommaire
 
 % =============================================================================
-\section{Les bases}
+\section{Le texte}
 
-\begin{frame}{Une frame classique}
+\begin{frame}{Listes et mise en valeur}
   \begin{itemize}
-    \item Les puces reprennent le \alert{bleu IMT Atlantique}.
-    \item Le texte reste sobre, sur fond blanc.
+    \item Un point simple, avec un mot \textbf{en gras} et un mot \alert{mis en avant}.
+    \item Une source citée discrètement en fin de ligne. \source{1}
     \begin{itemize}
-      \item Les sous-niveaux utilisent un tiret.
+      \item Un sous-niveau, marqué d'un tiret.
+      \item \discret{Un texte secondaire, en gris, avec \textbackslash discret.}
     \end{itemize}
-    \item Une source se cite discrètement à la fin d'une ligne. \source{1}
+    \item Du code en ligne : \code{make clean}.
   \end{itemize}
 
-  \vspace{1em}
+  \vspace{0.8em}
   \begin{enumerate}
-    \item Les listes numérotées sont en gras.
-    \item \discret{\textbackslash discret\{\} affiche un texte secondaire en gris.}
+    \item Une liste numérotée.
+    \item Les numéros reprennent le bleu IMT Atlantique.
   \end{enumerate}
 \end{frame}
 
-\begin{frame}{Les blocs}{Avec un sous-titre de frame}
+\begin{frame}{Deux colonnes : texte et figure}
   \begin{columns}[T]
-    \begin{column}{0.31\textwidth}
-      \begin{block}{Bloc}
-        Bleu marine, pour les définitions.
-      \end{block}
+    \begin{column}{0.52\textwidth}
+      \begin{itemize}\small
+        \item La colonne de gauche porte le texte.
+        \item La colonne de droite porte une figure, avec sa légende en petit.
+        \item L'option \code{[T]} aligne le haut des deux colonnes.
+      \end{itemize}
     \end{column}
-    \begin{column}{0.31\textwidth}
-      \begin{alertblock}{Alerte}
-        Bleu IMT, pour ce qui compte.
-      \end{alertblock}
-    \end{column}
-    \begin{column}{0.31\textwidth}
-      \begin{exampleblock}{Exemple}
-        Vert IMT, pour les exemples.
-      \end{exampleblock}
+    \begin{column}{0.44\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{example-image}\\[0.2em]
+      {\tiny Source de la figure, auteur, année.}
     \end{column}
   \end{columns}
+\end{frame}
 
-  \vspace{1.5em}
-  \centering
-  \begin{tabular}{lcc}
-    \toprule
-    & \textbf{2024} & \textbf{2030} \\
-    \midrule
-    Valeur A & 415 & 945 \\
-    Valeur B & 12 & 27 \\
-    \bottomrule
-  \end{tabular}
+\begin{frame}{Une citation}
+  \vfill
+  \citer{Une phrase marquante, reprise d'un rapport ou d'un entretien, mise en avant
+            avec un filet bleu sur la gauche.}{Auteur, \emph{Titre de l'ouvrage}, 2026}
+  \vfill
 \end{frame}
 
 % =============================================================================
-\section{Raconter une histoire}
+\section{Les données}
 
-\begin{frame}[sombre]
-  \vfill
-  {\Huge\bfseries 7 décembre 2026.}
+\begin{frame}{Un tableau avec l'avancement}
+  \centering\small
+  \begin{tabular}{llll}
+    \toprule
+    \textbf{Tâche} & \textbf{Responsable} & \textbf{État} & \textbf{Vérifié} \\
+    \midrule
+    Modèle de référence & Prénom Nom & \fait    & bit à bit \\
+    Implémentation      & Prénom Nom & \fait    & sur la carte \\
+    Liaison réseau      & Prénom Nom & \encours & en simulation \\
+    Interface           & Prénom Nom & \afaire  & -- \\
+    Cas particulier     & Prénom Nom & \statut{IMTAalerte}{bloqué} & -- \\
+    \bottomrule
+  \end{tabular}
 
-  \vspace{1.2em}
-  {\LARGE Une frame \texttt{[sombre]} pour les moments forts.}
-
-  \vspace{2.5em}
-  \accroche{\textbackslash accroche\{\} met une phrase en avant\ldots}
-  \vfill
+  \vspace{1em}
+  \raggedright
+  \discret{\textbackslash fait, \textbackslash encours, \textbackslash afaire, ou
+  \textbackslash statut\{couleur\}\{texte\} pour un état sur mesure.}
 \end{frame}
 
-\begin{frame}[etiquette=RETOUR EN ARRIÈRE, etiquette-couleur=IMTAgrisfonce]
-  {Des chiffres clés}
+\begin{frame}{Des chiffres clés}
   \vfill
   \centering
-  \chiffre{100\,000}{foyers : un exemple\\de légende \source{2}}\hfill
-  \chiffre{$\times$\,2,3}{une évolution\\entre deux dates}\hfill
-  \chiffre{23\,\%}{une part\\d'un total}
+  \chiffre{715\,µs}{par trame \source{2}}\hfill
+  \chiffre{$\times$\,9,6}{plus rapide qu'avant}\hfill
+  \chiffre{28\,dB}{de marge sous le bruit}
   \vfill
 \end{frame}
 
-\begin{frame}[sombre, etiquette=SCÉNARIO]{Une étiquette en haut à droite}
-  \vfill
-  \begin{itemize}\setlength{\itemsep}{1em}
-    \item L'option \texttt{etiquette=...} ajoute un badge en haut à droite.
-    \item \texttt{etiquette-couleur=...} change sa couleur.
-    \item Pratique pour distinguer la fiction des faits, le passé du présent\ldots
-  \end{itemize}
-  \vfill
-  \centering\accroche{Et ça fonctionne aussi sur fond sombre.}
-  \vfill
+\begin{frame}{Tableau et texte côte à côte}
+  \begin{columns}[T]
+    \begin{column}{0.47\textwidth}
+      \begin{itemize}
+        \item Le tableau compare deux versions.
+        \item Les lignes importantes sont en \textbf{gras}.
+        \item \code{booktabs} donne des filets fins.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.5\textwidth}
+      \centering\small
+      \begin{tabular}{lrr}
+        \toprule
+        & Version 1 & Version 2 \\
+        \midrule
+        LUT & 6\,693 & 6\,637 \\
+        Registres & 7\,682 & 4\,106 \\
+        Mémoire & 46,5 & 76,5 \\
+        \midrule
+        \textbf{Temps} & 6,86\,ms & \textbf{0,715\,ms} \\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =============================================================================
+\section{Les schémas}
+
+\begin{frame}{Une chaîne de traitement}
+  \centering
+  \begin{tikzpicture}[node distance=0.25cm]
+    \node[imta bloc] (a) {\textbf{Entrée}\\12 bits};
+    \node[imta bloc, right=of a] (b) {\textbf{Étape 1}\\256 points};
+    \node[imta bloc, right=of b] (c) {\textbf{Étape 2}\\transposition};
+    \node[imta bloc, right=of c] (d) {\textbf{Étape 3}\\128 points};
+    \node[imta bloc, right=of d] (e) {\textbf{Sortie}\\seuil fixe};
+    \node[imta bloc accent, below=0.9cm of e] (f) {\textbf{Processeur}\\affinage};
+    \node[imta bloc vert, left=of f] (g) {\textbf{PC}\\affichage};
+    \foreach \x/\y in {a/b, b/c, c/d, d/e, e/f, f/g} \draw[imta fleche] (\x) -- (\y);
+    \draw[imta accolade, decoration={mirror}]
+      ($(a.south west)+(0,-0.15)$) -- node[below=6pt, font=\footnotesize] {dans le circuit}
+      ($(d.south east)+(0,-0.15)$);
+  \end{tikzpicture}
+
+  \vspace{0.8em}
+  \raggedright
+  \discret{Styles : \code{imta bloc}, \code{imta bloc accent}, \code{imta bloc vert},
+  \code{imta fleche}, \code{imta double fleche}, \code{imta accolade}.}
+\end{frame}
+
+\begin{frame}{Une comparaison à deux niveaux}
+  \centering
+  \begin{tikzpicture}[node distance=3cm]
+    \node[imta bloc, text width=2.5cm] (r) {\textbf{Référence}\\double précision};
+    \node[imta bloc, text width=2.5cm, right=of r] (m) {\textbf{Modèle}\\virgule fixe};
+    \node[imta bloc accent, text width=2.5cm, right=of m] (h) {\textbf{Matériel}\\sur la carte};
+    \draw[imta double fleche] (r) -- node[above, font=\footnotesize] {erreur $\leq -20$\,dB} (m);
+    \draw[imta double fleche] (m) -- node[above, font=\footnotesize] {\textbf{bit à bit}} (h);
+  \end{tikzpicture}
 \end{frame}
 
 \begin{frame}{Une frise chronologique}
   \vfill
   \centering
   \frise{%
-    Avril 2025/{\textbf{Événement 1}\\court descriptif},
-    Sept. 2026/{\textbf{Événement 2}\\court descriptif},
-    Nov. 2026/{\textbf{Événement 3}\\court descriptif},
-    Nov. 2026/{\textbf{Événement 4}\\court descriptif}%
-  }{7 déc. 2026}{Aboutissement}
+    Sept. 2026/{Lancement\\du projet},
+    Oct. 2026/{Premier\\prototype},
+    Nov. 2026/{Version\\complète},
+    Déc. 2026/{Tests\\sur la carte}%
+  }{Janv. 2027}{Soutenance}
   \vfill
 \end{frame}
 
-\begin{frame}[sombre]{La frise sur fond sombre}
+% =============================================================================
+\section{Les blocs et les étiquettes}
+
+\begin{frame}{Les blocs}
+  \begin{columns}[T]
+    \begin{column}{0.31\textwidth}
+      \begin{block}{Bloc}
+        Pour une définition ou un rappel.
+      \end{block}
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \begin{alertblock}{À retenir}
+        Pour le message principal de la frame.
+      \end{alertblock}
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \begin{exampleblock}{Exemple}
+        Pour illustrer avec un cas concret.
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[etiquette=EN COURS, etiquette-couleur=IMTAencours]{Une étiquette en haut à droite}
+  \begin{itemize}
+    \item \code{[etiquette=TEXTE]} ajoute un badge en haut à droite.
+    \item \code{[etiquette-couleur=...]} change sa couleur :
+          \statut{IMTAbleu}{IMTAbleu}, \statut{IMTAok}{IMTAok},
+          \statut{IMTAencours}{IMTAencours}, \statut{IMTAgrisfonce}{IMTAgrisfonce}\ldots
+    \item Pratique pour signaler un état, une version, ou distinguer des parties.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Des équations}
+  Le signal de battement d'un radar FMCW :
+  \[
+    s(t) = A \cos\!\Big(2\pi \big(f_b\, t + f_D\, n\, T_c\big) + \varphi_0\Big),
+    \qquad f_b = \frac{2 S R}{c}
+  \]
+  \begin{itemize}
+    \item $f_b$ : fréquence de battement, liée à la distance $R$.
+    \item $f_D$ : décalage Doppler, lié à la vitesse.
+  \end{itemize}
+\end{frame}
+
+\pleinecran[Une image sur toute la frame, avec une légende en bas à gauche :
+  \textbackslash pleinecran{[}légende{]}\{fichier\}.]{example-image-a}
+
+% =============================================================================
+\section{Conclusion}
+
+\begin{frame}{Bilan}
+  \begin{itemize}
+    \item Trois ou quatre points à retenir, pas plus.
+    \item Chacun tient sur une ligne.
+    \item Le dernier ouvre sur la suite.
+  \end{itemize}
+
   \vfill
-  \centering
-  \frise{%
-    2027/{Le monde\\s'adapte},
-    2028/{Premières\\fissures}%
-  }{2030}{Le bilan}
+  \centering\accroche{Une phrase de conclusion, mise en avant avec \textbackslash accroche.}
   \vfill
 \end{frame}
 
 \merci
+
+% =============================================================================
+\annexes
+
+\begin{frame}{Annexe : détails techniques}
+  \begin{itemize}
+    \item Les frames après \code{\textbackslash annexes} ne comptent pas dans le total.
+    \item Leur numérotation repart à 1.
+  \end{itemize}
+\end{frame}
 
 \end{document}
